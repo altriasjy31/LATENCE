@@ -1,0 +1,46 @@
+{
+  "schema": "nbs-v096-aspect-input-recipe-v1",
+  "task": "mf",
+  "graph_root": null,
+  "output_root": "outputs/latence_nbs/v096_inputs/mf",
+  "source_config": "outputs/latence_nbs_experiments/v096/mf_source/resolved_config.json",
+  "external_input_dir": "outputs/latence_nbs_eval/mf_shared_full_task_top512_v096",
+  "inputs": {
+    "stage1_checkpoint": "/home/dataset-assist-0/datafile/latence-dataset/outputs/weak_exp_train_detr/mf_weak_detr_v3_expert_prob/weak_detr_decoder_epoch150.pt",
+    "stage1_train_args_json": "auto",
+    "stage1_model_config": "data/msa_models/configs/model_opts/mf_msa_model_config.pkl",
+    "metadata_file": "data/unidata_with_exp_train_pseudo.pkl",
+    "train_msa_index": "data/sprot_2204_MSA_bin/index.pkl",
+    "ind_msa_index": "data/ind_MSA_bin/index.pkl",
+    "weak_external_prob": "data/external_probs/esm2_3b_exp_train/mf_exp_train_predictions.prop.float16.npy",
+    "go_terms": "data/go_edges/go_terms_mf.txt",
+    "go_obo": "esm_models/go-basic.obo",
+    "ppi_tsv": "data/swiss_filtered_ppi_2204.mapped.tsv",
+    "boxsqel_manifest": "outputs/go_emb/go_boxsqel_manifest_512.json",
+    "boxsqel_parser_report": "outputs/go_emb/go_boxsqel_parser_report_512.json"
+  },
+  "num_classes": 7038,
+  "go_terms_key": null,
+  "allow_pickle_go_terms": false,
+  "ontology_version": "2022",
+  "artifact_selection": "best",
+  "batch_size": 8,
+  "num_workers": 4,
+  "msa_top_k": 64,
+  "msa_max_len": 2048,
+  "permute_dims": [
+    0,
+    3,
+    2,
+    1
+  ],
+  "knn_backend": "faiss",
+  "knn_kmax": 200,
+  "notes": [
+    "Set stage1_checkpoint to the actual MF/CC trained decoder checkpoint.",
+    "go_terms is its exact ordered classifier vocabulary, never the ESM model vocabulary.",
+    "weak_external_prob must already match metadata exp_train rows and the Stage1 GO columns.",
+    "graph_root, when supplied, means an existing complete graph with this task; no exports are rerun.",
+    "This release fixes num_classes to MF=7038 / CC=2903, matching the existing prediction/evaluation scripts."
+  ]
+}
