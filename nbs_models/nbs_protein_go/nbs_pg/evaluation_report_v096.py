@@ -14,6 +14,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMA = 'nbs-v096-unified-evaluation-v1'
 BINS = ((0, 0), (1, 5), (1, 9), (10, 99), (100, 999), (1000, None))
+MACRO_FMAX_DEFINITION = (
+    'For each method and subset, maximize the unweighted mean of per-GO F1 '
+    'over GO columns with at least one test positive. Each GO uses all test '
+    'proteins and the same threshold. Use strict score > threshold on the '
+    'v096 float64 grid 0, 0.001, ..., 1; the first maximum wins. Report '
+    'percent; an eligible term with no predictions contributes zero. Return '
+    'null for the score and threshold if the subset has no eligible terms.'
+)
 
 
 def _sha256(path):
@@ -54,7 +62,37 @@ def per_go_average_precision(labels, probabilities, block_columns=128):
     return result
 
 
-def summarize_subset(labels, probabilities, mask, metrics, per_go_ap):
+def _macro_fmax_by_subset(labels, probabilities, masks, thresholds):
+    """Accumulate each eligible GO's threshold curve into all matching subsets."""
+    positives = labels.sum(axis=0, dtype=np.int64)
+    eligible = np.flatnonzero(positives)
+    totals = {key: np.zeros(len(thresholds), np.float64) for key in masks}
+    # Reading columns in blocks also works with memory-mapped score matrices.
+    # A histogram counts predictions at all thresholds in one pass per GO.
+    for start in range(0, len(eligible), 128):
+        cols = eligible[start:start + 128]
+        for col, gold, scores in zip(cols, labels[:, cols].T, probabilities[:, cols].T):
+            bins = np.searchsorted(thresholds, scores, side='left')
+            all_hist = np.bincount(bins, minlength=len(thresholds) + 1)
+            pos_hist = np.bincount(bins[gold], minlength=len(thresholds) + 1)
+            predicted = len(gold) - np.cumsum(all_hist[:-1], dtype=np.int64)
+            tp = positives[col] - np.cumsum(pos_hist[:-1], dtype=np.int64)
+            term_f1 = (2.0 * tp) / (positives[col] + predicted)
+            for key, mask in masks.items():
+                if mask[col]:
+                    totals[key] += term_f1
+    result = {}
+    for key, mask in masks.items():
+        size = np.count_nonzero(mask[eligible])
+        if size:
+            best = int(np.argmax(totals[key]))
+            result[key] = (float(100 * totals[key][best] / size), float(thresholds[best]))
+        else:
+            result[key] = (None, None)
+    return result
+
+
+def summarize_subset(labels, probabilities, mask, metrics, per_go_ap, *, macro_result=None):
     y, p = np.asarray(labels, bool), np.asarray(probabilities)
     selected = np.asarray(mask, bool)
     if selected.shape != (y.shape[1],):
@@ -64,11 +102,13 @@ def summarize_subset(labels, probabilities, mask, metrics, per_go_ap):
               'GO_columns_with_test_positive': int(np.isfinite(per_go_ap[selected]).sum())}
     if not selected.any() or positives == 0:
         result.update(fmax=None, threshold=None, precision=None, recall=None,
-                      micro_ap=None, macro_ap=None,
+                      micro_ap=None, macro_ap=None, macro_fmax=None, macro_fmax_threshold=None,
                       reason='No positive test labels in this fixed subset')
         return result
     sy, sp = metrics._validate(y[:, selected], p[:, selected])
     thresholds = metrics._thresholds(.001)
+    if macro_result is None:
+        macro_result = _macro_fmax_by_subset(sy, sp, {'all': np.ones(sy.shape[1], bool)}, thresholds)['all']
     f1, precision, recall, eligible = metrics._protein_curve(sy, sp, thresholds)
     best = int(np.argmax(f1))
     exact = metrics._exact_micro(sy, sp)
@@ -76,6 +116,7 @@ def summarize_subset(labels, probabilities, mask, metrics, per_go_ap):
                   precision=100*float(precision[best]), recall=100*float(recall[best]),
                   micro_ap=float(exact['standard_micro_ap']),
                   macro_ap=float(np.nanmean(per_go_ap[selected])),
+                  macro_fmax=macro_result[0], macro_fmax_threshold=macro_result[1],
                   protein_fmax_eligible=int(eligible))
     return result
 
@@ -123,38 +164,47 @@ def summarize_predictions(labels, methods, counts, seen_task_mask, metrics):
     result = {'num_proteins': len(y), 'num_GO_columns': y.shape[1],
               'test_positive_pairs': int(y.sum()), 'methods': {},
               'frequency_strata': [], 'supervision_subsets': {}}
-    per_go = {}
+    frequency_masks = {(low, high): (counts >= low) & (True if high is None else counts <= high)
+                       for low, high in BINS}
+    supervision_masks = {'seen': seen, 'unseen': ~seen}
+    all_columns = np.ones(y.shape[1], bool)
+    masks = {'all': all_columns, **frequency_masks, **supervision_masks}
+    thresholds = metrics._thresholds(.001)
+    per_go, macro = {}, {}
     for name, values in methods.items():
         _, probabilities = metrics._validate(y, values)
         per_go[name] = per_go_average_precision(y, probabilities)
-        result['methods'][name] = summarize_subset(y, probabilities, np.ones(y.shape[1], bool), metrics, per_go[name])
+        macro[name] = _macro_fmax_by_subset(y, probabilities, masks, thresholds)
+        result['methods'][name] = summarize_subset(y, probabilities, all_columns, metrics, per_go[name],
+                                                   macro_result=macro[name]['all'])
     backbone_threshold = result['methods'].get('backbone_base', {}).get('threshold')
 
-    def subset_at_working_points(name, values, mask):
-        subset = summarize_subset(y, values, mask, metrics, per_go[name])
+    def subset_at_working_points(name, values, key):
+        mask = masks[key]
+        subset = summarize_subset(y, values, mask, metrics, per_go[name], macro_result=macro[name][key])
         subset['at_overall_fmax'] = decision_counts(y, values, mask, result['methods'][name]['threshold'])
         subset['at_backbone_overall_threshold'] = decision_counts(y, values, mask, backbone_threshold)
         return subset
 
     for name, values in methods.items():
         overall = result['methods'][name]
-        overall['at_overall_fmax'] = decision_counts(y, values, np.ones(y.shape[1], bool), overall['threshold'])
-        overall['at_backbone_overall_threshold'] = decision_counts(y, values, np.ones(y.shape[1], bool), backbone_threshold)
-    for low, high in BINS:
-        mask = (counts >= low) & (True if high is None else counts <= high)
+        overall['at_overall_fmax'] = decision_counts(y, values, all_columns, overall['threshold'])
+        overall['at_backbone_overall_threshold'] = decision_counts(y, values, all_columns, backbone_threshold)
+    for (low, high), mask in frequency_masks.items():
         result['frequency_strata'].append({
             'train_core_count_min': low, 'train_core_count_max': high,
             'GO_columns': int(mask.sum()),
-            'methods': {name: subset_at_working_points(name, values, mask)
+            'methods': {name: subset_at_working_points(name, values, (low, high))
                         for name, values in methods.items()}})
-    for name, mask in [('seen', seen), ('unseen', ~seen)]:
+    for name, mask in supervision_masks.items():
         result['supervision_subsets'][name] = {
             'GO_columns': int(mask.sum()),
-            'methods': {method: subset_at_working_points(method, values, mask)
+            'methods': {method: subset_at_working_points(method, values, name)
                         for method, values in methods.items()}}
     result.update(score_unit='percent; thresholds in probability units',
                   AP_definition='exact non-interpolated average precision with grouped ties',
                   macro_AP_definition='mean per-GO AP over fixed test-positive GO columns',
+                  macro_Fmax_definition=MACRO_FMAX_DEFINITION,
                   frequency_definition='training core gold membership; original protein holdout excluded; raw task columns retained',
                   frequency_bins_overlap=True,
                   frequency_strata_note='1-5 is nested in 1-9; these rows must not be added',
@@ -207,7 +257,8 @@ def write_extended_report(args, config, data, *, saved=None):
                   num_training_core_proteins=len(data.core_ids),
                   core_frequency_sha256=hashlib.sha256(np.asarray(counts, dtype='<i8').tobytes()).hexdigest(),
                   seen_task_mask_sha256=hashlib.sha256(np.asarray(data.seen_task_mask, bool).tobytes()).hexdigest(),
-                  metric_kernel_sha256=_sha256(metrics_path))
+                  metric_kernel_sha256=_sha256(metrics_path),
+                  evaluation_report_sha256=_sha256(__file__))
     output = folder/'metrics_v096'/'summary.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile('w', dir=output.parent, delete=False, encoding='utf-8') as stream:

@@ -1,0 +1,27 @@
+Python: /opt/conda/envs/pytorch2.4/bin/python
+torch: 2.4.0
+transformers: 5.10.2
+huggingface-hub: 1.18.0
+tokenizers: 0.22.2
+torchvision: 0.19.0
+torchaudio: 2.4.0
+librosa: 未安装
+numpy: 2.0.2
+
+直接导入 Qwen3Model
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "/opt/conda/envs/pytorch2.4/lib/python3.11/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 33, in <module>
+    from ...modeling_layers import (
+  File "/opt/conda/envs/pytorch2.4/lib/python3.11/site-packages/transformers/modeling_layers.py", line 27, in <module>
+    from .processing_utils import Unpack
+  File "/opt/conda/envs/pytorch2.4/lib/python3.11/site-packages/transformers/processing_utils.py", line 83, in <module>
+    from .modeling_utils import PreTrainedAudioTokenizerBase
+  File "/opt/conda/envs/pytorch2.4/lib/python3.11/site-packages/transformers/modeling_utils.py", line 69, in <module>
+    from .integrations.finegrained_fp8 import ALL_FP8_EXPERTS_FUNCTIONS
+  File "/opt/conda/envs/pytorch2.4/lib/python3.11/site-packages/transformers/integrations/finegrained_fp8.py", line 45, in <module>
+    _UE8M0_SF_DTYPE = torch.float8_e8m0fnu
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/pytorch2.4/lib/python3.11/site-packages/torch/__init__.py", line 2216, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'float8_e8m0fnu'
