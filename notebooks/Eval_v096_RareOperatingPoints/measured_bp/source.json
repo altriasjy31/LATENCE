@@ -1,0 +1,7 @@
+{
+  "source_archive": "rare_beta_v096.zip",
+  "sha256": "7f54ad1a7c2a5b3752e5b86dff763057115a3359f4bc419f27e09853e6603465",
+  "run": "rare_beta_v096/run_20261202T143941Z_209cb400",
+  "grid": "0:0.001:1; score > t; first maximum",
+  "metric_units": "percent"
+}

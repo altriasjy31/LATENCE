@@ -1,0 +1,126 @@
+--- a/notebooks/evaluate_engine_v096.py
++++ b/notebooks/evaluate_engine_v096.py
+@@ -278,7 +278,36 @@
+         for filename in ('metrics.tsv', 'per_go_ap.tsv', 'protein_pr_curve.tsv', 'summary.json'):
+             (stage / filename).replace(destination / filename)
+     print_metric_rows(rows)
++    if getattr(args, 'wfmax_ia', None) is not None:
++        from Fig2_WeightedFmax_FixedGO.legacy_hook import write_weighted_report
++        wfmax_inputs = wfmax_provenance(report, ids, go_ids)
++        write_weighted_report(args, task, 'ENGINE', labels, probabilities, go_ids, counts, wfmax_inputs)
+     return rows
++
++
++def wfmax_arguments(parser):
++    parser.add_argument('--wfmax-ia', type=Path, help='Also evaluate weighted protein Fmax using this IA table')
++    parser.add_argument('--wfmax-dir', type=Path, help='Weighted results directory (default: outputs/latence_nbs_eval/wfmax_v096_legacy under project root)')
++
++
++def wfmax_provenance(report, protein_ids, go_ids):
++    if report['cohort'] != 'ind_test' or report['label_field'] != 'prop_annotations':
++        raise ValueError(f"Weighted Ind GO22 requires ind_test/prop_annotations; got {report['cohort']}/{report['label_field']}")
++    info = {key: report[key] for key in (
++        'cohort', 'label_field', 'metadata_sha256', 'go_registry_sha256', 'task_vocabulary_sha256',
++        'core_frequency_sha256', 'unified_dataset_manifest_sha256', 'evaluation_report_sha256',
++        'num_proteins', 'num_GO_columns', 'test_positive_pairs')}
++    for key in ('model', 'method', 'schema', 'checkpoint_step', 'checkpoint_sha256',
++                'prediction_source', 'prediction_manifest_sha256', 'input_manifest_sha256',
++                'source_manifest', 'source_manifest_sha256', 'prediction_input_format',
++                'historical_axes', 'local_extra_propagation', 'raw_model_variant_status',
++                'protein_ids_file_sha256', 'gold_identity', 'engine_score_source', 'score_policy'):
++        if key in report:
++            info[key] = report[key]
++    info['prediction_sha256'] = report['prediction_sha256'] if 'prediction_sha256' in report else report['probability_sha256']
++    for name, ids in [('protein', protein_ids), ('go', go_ids)]:
++        info[f'ordered_{name}_ids_sha256'] = hashlib.sha256(('\n'.join(ids) + '\n').encode('utf-8')).hexdigest()
++    return info
+ 
+ 
+ def main(argv=None):
+@@ -291,8 +320,11 @@
+     parser.add_argument('--task', choices=('all', *TASKS), default='all')
+     parser.add_argument('--work-dir', action='append', default=[], metavar='TASK=PATH',
+                         help='Override an aspect experiment directory; repeat if needed')
++    wfmax_arguments(parser)
+     args = parser.parse_args(argv)
+     args.project_root = args.project_root.resolve()
++    if args.wfmax_ia is not None and args.wfmax_dir is None:
++        args.wfmax_dir = args.project_root / 'outputs/latence_nbs_eval/wfmax_v096_legacy'
+     args.go_dir = (args.go_dir or args.metadata_file.parent).resolve()
+     args.output_dir = (args.output_dir or args.project_root / 'outputs/latence_nbs_eval/engine_v096').resolve()
+     work_root = args.project_root / 'outputs/latence_nbs_experiments/v096'
+--- a/notebooks/evaluate_interlabel_v096.py
++++ b/notebooks/evaluate_interlabel_v096.py
+@@ -225,6 +225,10 @@
+         for name in ('metrics.tsv', 'per_go_ap.tsv', 'protein_pr_curve.tsv', 'summary.json'):
+             (stage / name).replace(destination / name)
+     common.print_metric_rows(rows)
++    if getattr(args, 'wfmax_ia', None) is not None:
++        from Fig2_WeightedFmax_FixedGO.legacy_hook import write_weighted_report
++        wfmax_inputs = common.wfmax_provenance(report, ids, go_ids)
++        write_weighted_report(args, task, 'InterLabelGO', labels, scores, go_ids, counts, wfmax_inputs)
+     return rows
+ 
+ 
+@@ -258,8 +262,11 @@
+     parser.add_argument('--input-format', choices=('tsv', 'paired-npy'), default='tsv')
+     parser.add_argument('--old-metadata', type=Path)
+     parser.add_argument('--old-terms', type=Path)
++    common.wfmax_arguments(parser)
+     args = parser.parse_args(argv)
+     args.project_root = args.project_root.resolve()
++    if args.wfmax_ia is not None and args.wfmax_dir is None:
++        args.wfmax_dir = args.project_root / 'outputs/latence_nbs_eval/wfmax_v096_legacy'
+     args.go_dir = (args.go_dir or args.metadata_file.parent).resolve()
+     args.output_dir = (args.output_dir or args.project_root / 'outputs/latence_nbs_eval/interlabelgo_preprop_v096').resolve()
+     args.tsv_paths = task_paths(parser, args.tsv)
+--- a/notebooks/evaluate_mzsgo_v096.py
++++ b/notebooks/evaluate_mzsgo_v096.py
+@@ -114,6 +114,10 @@
+             (stage / name).replace(destination / name)
+     print(f'\n===== {task.upper()} ===== {len(ids)} proteins; scored GO {int(supported.sum())}/{len(terms)}')
+     common.print_metric_rows(rows)
++    if getattr(args, 'wfmax_ia', None) is not None:
++        from Fig2_WeightedFmax_FixedGO.legacy_hook import write_weighted_report
++        wfmax_inputs = common.wfmax_provenance(report, ids, terms)
++        write_weighted_report(args, task, 'MZSGO', labels, scores, terms, counts, wfmax_inputs)
+     return rows
+ 
+ 
+@@ -126,8 +130,11 @@
+     parser.add_argument('--go-dir', type=Path)
+     parser.add_argument('--work-dir', action='append', default=[], metavar='TASK=DIR')
+     parser.add_argument('--metadata-file', type=Path, default=common.DATA_ROOT / 'latence-dataset/unidata_with_exp_train_pseudo.pkl')
++    common.wfmax_arguments(parser)
+     args = parser.parse_args(argv)
+     args.project_root = args.project_root.resolve()
++    if args.wfmax_ia is not None and args.wfmax_dir is None:
++        args.wfmax_dir = args.project_root / 'outputs/latence_nbs_eval/wfmax_v096_legacy'
+     base = args.project_root / 'outputs/latence_nbs_eval'
+     args.export_dir = (args.export_dir or base / 'mzsgo_v096_exports').resolve()
+     args.output_dir = (args.output_dir or base / 'mzsgo_macro_v096').resolve()
+--- a/notebooks/reevaluate_latence_v096.py
++++ b/notebooks/reevaluate_latence_v096.py
+@@ -237,6 +237,10 @@
+         (stage / 'per_go_ap.tsv').replace(destination / 'per_go_ap.tsv')
+         (stage / 'summary.json').replace(destination / 'summary.json')
+     print(f"  逐 GO AP 已核验: {destination / 'per_go_ap.tsv'}", flush=True)
++    if getattr(args, 'wfmax_ia', None) is not None:
++        from Fig2_WeightedFmax_FixedGO.legacy_hook import write_weighted_report
++        wfmax_inputs = common.wfmax_provenance(report, legacy._read_ids(input_dir / 'protein_ids.txt'), go_ids)
++        write_weighted_report(args, task, 'LATENCE', protein_labels, scores, go_ids, counts, wfmax_inputs)
+     return rows
+ 
+ 
+@@ -260,8 +264,11 @@
+     parser.add_argument('--metadata-file', type=Path)
+     parser.add_argument('--go-dir', type=Path)
+     parser.add_argument('--output-dir', type=Path)
++    common.wfmax_arguments(parser)
+     args = parser.parse_args(argv)
+     args.project_root = args.project_root.resolve()
++    if args.wfmax_ia is not None and args.wfmax_dir is None:
++        args.wfmax_dir = args.project_root / 'outputs/latence_nbs_eval/wfmax_v096_legacy'
+     args.output_dir = (args.output_dir or args.project_root / 'outputs/latence_nbs_eval/latence_macro_v096').resolve()
+     args.steps = assignments(parser, args.step, numeric=True)
+     args.input_dirs = assignments(parser, args.input_dir)

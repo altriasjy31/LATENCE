@@ -1,0 +1,26 @@
+{
+  "bp": {
+    "checkpoint_step": 9600,
+    "checkpoint_sha256": "4f80817323b3f7a9cad0de121a5b7532741b8617c678fc7533c5e95003c0d349",
+    "core_frequency_sha256": "f1852eb37b9a86170386d49cf716814eb0ce46b1610a01f279c59031fec02a13",
+    "num_GO_columns": 21312,
+    "epoch": 200,
+    "ordered_go_sha256": "16e5dd34ad0d91742d6667c7147e4ad254c167a14c64d81c4d8e6e2b6360b87a"
+  },
+  "mf": {
+    "checkpoint_step": 8160,
+    "checkpoint_sha256": "8ffd662efc23bc283aec3d67947b3fceb1d23252b48f09344edff249bd567322",
+    "core_frequency_sha256": "29b4cb795603361526eb58a412928d7131daddafcc79495956ef444fb69a9550",
+    "num_GO_columns": 7038,
+    "epoch": 170,
+    "ordered_go_sha256": "edaa1b7fd50826fc8040d2e27b55ccee89f35d9deebf82c913e6841a78066f72"
+  },
+  "cc": {
+    "checkpoint_step": 4080,
+    "checkpoint_sha256": "2b921c8c8c2a59f07965a846d297f8e034bf46f9e478d8c448c68767ed4b7953",
+    "core_frequency_sha256": "1f008bdc8f635ede0d1c46c6c19e0d634dde5e75b1dc8a19d6afeff96a475653",
+    "num_GO_columns": 2903,
+    "epoch": 85,
+    "ordered_go_sha256": "3e24435e68f9df9d605fa3f02f03acc31abaf5eab6f2e3ffea4c27a03d514fbf"
+  }
+}

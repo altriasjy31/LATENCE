@@ -1,0 +1,128 @@
+{
+  "source": "LATENCE_Code_Experiments_Handoff_v004/evidence/v096_cosmos_fewshot_metrics_results_with_fmax.zip",
+  "archive_sha256": "c315bd6817850a63be5b814df0c8252bc87324cddc0bded64825e7439972a32d",
+  "reference_go_sha256": "69040957d44b000e7c1f27a7571f36856d91da194117d82a868d665bf1d6d821",
+  "latence_steps": {
+    "bp": 9600,
+    "mf": 9600,
+    "cc": 5040
+  },
+  "units": "percent; thresholds on the strict probability grid 0:.001:1",
+  "eligibility": "candidate positive pairs >= min_test_positive, after each protocol mask",
+  "thresholds": "Retain archived F1max only for identical eligible GO sets; missing peaks need pair scores.",
+  "strata": {
+    "bp": {
+      "protocol": "full_positive_train_core_Q25_Q75_linear",
+      "q1": 3.0,
+      "q3": 37.0,
+      "n_training_positive_go": 21266,
+      "n_training_zero_go": 46,
+      "ranges": {
+        "all": "all frozen GO columns including train=0",
+        "rare": "0 < train <= Q1",
+        "medium": "Q1 < train <= Q3",
+        "common": "Q3 < train",
+        "few_1_5": "1 <= train <= 5",
+        "few_6_9": "6 <= train <= 9"
+      },
+      "n_axis_go_by_group": {
+        "all": 21312,
+        "rare": 6381,
+        "medium": 9635,
+        "common": 5250,
+        "few_1_5": 8428,
+        "few_6_9": 2458
+      },
+      "few_to_tier_overlap": {
+        "few_1_5": {
+          "rare": 6381,
+          "medium": 2047,
+          "common": 0
+        },
+        "few_6_9": {
+          "rare": 0,
+          "medium": 2458,
+          "common": 0
+        }
+      }
+    },
+    "mf": {
+      "protocol": "full_positive_train_core_Q25_Q75_linear",
+      "q1": 2.0,
+      "q3": 13.0,
+      "n_training_positive_go": 7000,
+      "n_training_zero_go": 38,
+      "ranges": {
+        "all": "all frozen GO columns including train=0",
+        "rare": "0 < train <= Q1",
+        "medium": "Q1 < train <= Q3",
+        "common": "Q3 < train",
+        "few_1_5": "1 <= train <= 5",
+        "few_6_9": "6 <= train <= 9"
+      },
+      "n_axis_go_by_group": {
+        "all": 7038,
+        "rare": 2618,
+        "medium": 2658,
+        "common": 1724,
+        "few_1_5": 4027,
+        "few_6_9": 877
+      },
+      "few_to_tier_overlap": {
+        "few_1_5": {
+          "rare": 2618,
+          "medium": 1409,
+          "common": 0
+        },
+        "few_6_9": {
+          "rare": 0,
+          "medium": 877,
+          "common": 0
+        }
+      }
+    },
+    "cc": {
+      "protocol": "full_positive_train_core_Q25_Q75_linear",
+      "q1": 3.0,
+      "q3": 34.5,
+      "n_training_positive_go": 2899,
+      "n_training_zero_go": 4,
+      "ranges": {
+        "all": "all frozen GO columns including train=0",
+        "rare": "0 < train <= Q1",
+        "medium": "Q1 < train <= Q3",
+        "common": "Q3 < train",
+        "few_1_5": "1 <= train <= 5",
+        "few_6_9": "6 <= train <= 9"
+      },
+      "n_axis_go_by_group": {
+        "all": 2903,
+        "rare": 866,
+        "medium": 1308,
+        "common": 725,
+        "few_1_5": 1168,
+        "few_6_9": 384
+      },
+      "few_to_tier_overlap": {
+        "few_1_5": {
+          "rare": 866,
+          "medium": 302,
+          "common": 0
+        },
+        "few_6_9": {
+          "rare": 0,
+          "medium": 384,
+          "common": 0
+        }
+      }
+    }
+  },
+  "member_sha256": {
+    "v096_cosmos_fewshot_bp_eval_step9600_per_go_ap.tsv": "4c62e20ad6d175126e3799d882ea8ff7c5f43db3b177e96a81e015377da9f91d",
+    "v096_cosmos_fewshot_bp_eval_step9600_metrics.tsv": "af1dd8476f578dffde4c5d743d2a678547cd9d8b92d9c416daa701e3965afa7f",
+    "v096_cosmos_fewshot_mf_eval_step9600_per_go_ap.tsv": "aeef528907339d3510f4494a653e84c8823b01a01c8c78e64e098d74c028e078",
+    "v096_cosmos_fewshot_mf_eval_step9600_metrics.tsv": "a8ee830392d2906c280c271a6feebfb27592f88ab6b3eac1575d14e6cf2dce6a",
+    "v096_cosmos_fewshot_cc_eval_step5040_per_go_ap.tsv": "77f10b8a25fedc0db5af36784f28e8afb83e35ae216ce92210d4ee8747c4d836",
+    "v096_cosmos_fewshot_cc_eval_step5040_metrics.tsv": "6d6d97cdd1f98721ead78d8767d320d5a6422c7860139cf2fa39f764215c1d77"
+  }
+}

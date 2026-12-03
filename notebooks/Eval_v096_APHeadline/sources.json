@@ -1,0 +1,61 @@
+{
+  "inputs": {
+    "LATENCE_v096_rare_beta_eval.zip": "b77a24c4009c5355c0e4aa128b46681f504d1a9e7229eaa69ecea2dd1b306af0",
+    "rare_beta_v096.zip": "7f54ad1a7c2a5b3752e5b86dff763057115a3359f4bc419f27e09853e6603465",
+    "rare_operating_points_v096_bp_mf_cc.zip": "0f32e59b8ef555133d6e5a4c03812aff9594e8ec70627c91f0c68f70658a1988"
+  },
+  "basis": {
+    "all_macro_fmax": "original v096 grid [0,1] with 0.001 step, strict score > t",
+    "rare_macro_ap": "GO-equal AP, positive train support up to frozen Q25, test positives at least 1"
+  },
+  "expected_server_inputs": {
+    "bp": {
+      "q1": 3.0,
+      "reference": {
+        "metadata_sha256": "10060a7f611000cbc0420d1535a3cc4ea969b044d0fa7f5aa0ff0c308952ae15",
+        "ordered_proteins_sha256": "31685a6aae703c71f942dba1adf609fca3ca89e2a2cdf8371a4947fbe1f47813",
+        "ordered_go_sha256": "16e5dd34ad0d91742d6667c7147e4ad254c167a14c64d81c4d8e6e2b6360b87a",
+        "labels_bool_c_order_sha256": "28d523108217302d4fa2e42393177a344dea7af27ca5402b045a3c0f4af079d1",
+        "core_frequency_sha256": "f1852eb37b9a86170386d49cf716814eb0ce46b1610a01f279c59031fec02a13"
+      },
+      "predictions": {
+        "LATENCE": "d3b2da196d99b3340f124aa73310ed20a62573eeed511bdd4a4414302189228f",
+        "InterLabelGO": "da963f1e68f345c0af9426f4b2e1768a32db5d75f6b2fae0238813b9fecc1bee",
+        "ENGINE": "64ab75beab5577db3a9eaa7016be145b64083189f10e56e4be07a10e34e12d9a",
+        "MZSGO": "5fa9436957299f6fe35ba6e15f9df132e1c1e8ca71c341272dd9374adcaa8699"
+      }
+    },
+    "mf": {
+      "q1": 2.0,
+      "reference": {
+        "metadata_sha256": "10060a7f611000cbc0420d1535a3cc4ea969b044d0fa7f5aa0ff0c308952ae15",
+        "ordered_proteins_sha256": "04dbe8c961148a97cc72e39ea19cd57023c0175c36c97111d0e49a1e69582bce",
+        "ordered_go_sha256": "edaa1b7fd50826fc8040d2e27b55ccee89f35d9deebf82c913e6841a78066f72",
+        "labels_bool_c_order_sha256": "754d928fa646180c9b87717effd74ec91b9e2ab0f4939aaeac1753818313b6c1",
+        "core_frequency_sha256": "29b4cb795603361526eb58a412928d7131daddafcc79495956ef444fb69a9550"
+      },
+      "predictions": {
+        "LATENCE": "baf3dff2c9a166da5ecf1a2dc65d39c1753b3b44ad4d36fc1740a5eac44c00c7",
+        "InterLabelGO": "8baaef29a40ff80ee8a49e22b7c33d7855de986e5e037062ed4b39acd623251c",
+        "ENGINE": "b915e4fdbe26d26b3c146cb7f2bad66a08e384b863343a2ce035c105ffb1982a",
+        "MZSGO": "15415c39fa2ebce3a7237b454857eb01163ee79f07c5d15071fe659abfca8af5"
+      }
+    },
+    "cc": {
+      "q1": 3.0,
+      "reference": {
+        "metadata_sha256": "10060a7f611000cbc0420d1535a3cc4ea969b044d0fa7f5aa0ff0c308952ae15",
+        "ordered_proteins_sha256": "6def0705525f98c283a6cc14bd49f07f7bf5017e9346e3eb3f0b48f4a6e7f5cf",
+        "ordered_go_sha256": "3e24435e68f9df9d605fa3f02f03acc31abaf5eab6f2e3ffea4c27a03d514fbf",
+        "labels_bool_c_order_sha256": "e332ea2b94f66a442dfe892a4f9f61c79d0efb75b87bfdaddaff20e358ae5dee",
+        "core_frequency_sha256": "1f008bdc8f635ede0d1c46c6c19e0d634dde5e75b1dc8a19d6afeff96a475653"
+      },
+      "predictions": {
+        "LATENCE": "c1921ae99b8232529ae746adff0d434f06098c5b39d63768ec43b14510ec3fbf",
+        "InterLabelGO": "eba0c4b5a86ce541e79a2c65000d7b38c0d1c1910dca0b3807a6c0007c1c7b78",
+        "ENGINE": "6666de16a5ef6a10b84f4c854babf17fdb7bcfd0fd3883e5253819108d44d6c6",
+        "MZSGO": "a17e02da476b200af4d67725d4b006c06e36f48d28034df435ff50adea3e1a7c"
+      }
+    }
+  }
+}

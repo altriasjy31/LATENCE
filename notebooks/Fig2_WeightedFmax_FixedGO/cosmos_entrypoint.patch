@@ -1,0 +1,33 @@
+--- a/notebooks/export_cosmos_fewshot_v096.py
++++ b/notebooks/export_cosmos_fewshot_v096.py
+@@ -623,6 +623,22 @@
+                      candidate_universe='full uniquely mapped protein x graph-present GO rectangle',
+                      exclude_direct='drop every candidate with a directed non-NOT protein-to-GO context edge before computing either method')
+         (stage / 'manifest.json').write_text(json.dumps(audit, indent=2, allow_nan=False) + '\n')
++        if getattr(args, 'wfmax_ia', None) is not None:
++            from Fig2_WeightedFmax_FixedGO.cosmos_hook import write_weighted_report
++            weighted_source = dict(
++                plan=str(plan_path), plan_sha256=plan_hash, seed=seed, relation=relation,
++                graph_sha256=graph_hash, cosmos_checkpoint_sha256=checkpoint_hash,
++                full_scores=str(full_path), full_scores_sha256=audit['source_tsv_sha256'],
++                metadata_file=str(metadata_path), metadata_sha256=manifest['metadata_sha256'],
++                full_export_manifest=str(folder / 'manifest.json'),
++                full_export_manifest_sha256=sha256(folder / 'manifest.json'),
++                full_axes_sha256=plan['axis_sha256'], full_core_frequency_sha256=freq_digest,
++                per_go_file=str(per_go_file), per_go_file_sha256=sha256(per_go_file),
++                latence=provenance)
++            write_weighted_report(
++                stage / 'weighted_fmax', args.wfmax_ia, task,
++                [proteins[i] for i in pi], [terms[j] for j in gi], gi, counts[gi],
++                gold, methods, direct, weighted_source)
+         stage.rename(dst)
+     shown = summary[summary.group.isin(['all', 'rare_le5'])]
+     print(shown[['protocol', 'group', 'method', 'positive_pairs', 'go_with_positive',
+@@ -664,6 +680,7 @@
+     e.add_argument('--work-dir', type=Path, help='Native v096 task experiment directory to search for the selected step')
+     e.add_argument('--input-dir', type=Path, help='Native ind_test directory containing its manifest and protein IDs')
+     e.add_argument('--output-dir', type=Path, help='New report folder, defaults to run-dir/evaluation_fmax/<task>/<selection>')
++    e.add_argument('--wfmax-ia', type=Path, help='Also compute conditional si100 IA-weighted Fmax under the new report folder')
+     args = p.parse_args()
+     {'prepare': prepare, 'score': score, 'evaluate': evaluate}[args.step](args)
+ 

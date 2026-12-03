@@ -1,0 +1,13 @@
+protocol	task	method	group	macro_ap_pct	macro_fmax_pct	threshold	macro_f1_at_all_threshold_pct	all_f1_threshold	macro_f1_at_0_5_pct	n_eligible_go	n_test_singletons	n_positive_pairs	n_go_test_positive	min_test_positive	n_axis_go	q1	q3	macro_ap_source	macro_fmax_source	primary_all_f1_threshold	macro_fbeta_at_primary_all_f1_threshold_pct
+cosmos_fewshot_exclude_direct	bp	COSMOS	few_1_5	11.776556776556777	0.5477130811228045	0.0	0.5477130811228045	0.0	NA	26	23	30	26	1	2125	3.0	37.0	per_go_ap	metrics/rare_le5	0.0	0.5477130811228045
+cosmos_fewshot_exclude_direct	bp	COSMOS	few_6_9	23.117559523809526	NA	NA	NA	0.0	NA	32	30	35	32	1	843	3.0	37.0	per_go_ap	scores_required	0.0	NA
+cosmos_fewshot_exclude_direct	bp	LATENCE	few_1_5	49.025169907019716	39.74358974358975	0.527	NA	0.59	NA	26	23	30	26	1	2125	3.0	37.0	per_go_ap	metrics/rare_le5	0.59	NA
+cosmos_fewshot_exclude_direct	bp	LATENCE	few_6_9	73.00699149883933	NA	NA	NA	0.59	NA	32	30	35	32	1	843	3.0	37.0	per_go_ap	scores_required	0.59	NA
+cosmos_fewshot_exclude_direct	mf	COSMOS	few_1_5	52.24462365591398	45.32407407407407	0.001	45.32407407407407	0.001	NA	12	8	18	12	1	869	2.0	13.0	per_go_ap	metrics/rare_le5	0.001	45.32407407407407
+cosmos_fewshot_exclude_direct	mf	COSMOS	few_6_9	0.3763440860215053	NA	NA	NA	0.001	NA	6	5	7	6	1	240	2.0	13.0	per_go_ap	scores_required	0.001	NA
+cosmos_fewshot_exclude_direct	mf	LATENCE	few_1_5	75.60630341880342	65.00000000000001	0.002	NA	0.541	NA	12	8	18	12	1	869	2.0	13.0	per_go_ap	metrics/rare_le5	0.541	NA
+cosmos_fewshot_exclude_direct	mf	LATENCE	few_6_9	61.98284211982841	NA	NA	NA	0.541	NA	6	5	7	6	1	240	2.0	13.0	per_go_ap	scores_required	0.541	NA
+cosmos_fewshot_exclude_direct	cc	COSMOS	few_1_5	20.963541666666664	17.142857142857142	0.001	NA	0.0	NA	4	4	4	4	1	308	3.0	34.5	per_go_ap	metrics/rare_le5	0.0	NA
+cosmos_fewshot_exclude_direct	cc	COSMOS	few_6_9	33.50694444444444	NA	NA	NA	0.0	NA	3	3	3	3	1	115	3.0	34.5	per_go_ap	scores_required	0.0	NA
+cosmos_fewshot_exclude_direct	cc	LATENCE	few_1_5	58.97435897435898	54.166666666666664	0.028	NA	0.774	NA	4	4	4	4	1	308	3.0	34.5	per_go_ap	metrics/rare_le5	0.774	NA
+cosmos_fewshot_exclude_direct	cc	LATENCE	few_6_9	67.3469387755102	NA	NA	NA	0.774	NA	3	3	3	3	1	115	3.0	34.5	per_go_ap	scores_required	0.774	NA

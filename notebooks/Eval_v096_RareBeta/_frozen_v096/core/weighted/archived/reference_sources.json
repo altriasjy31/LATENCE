@@ -1,0 +1,95 @@
+{
+  "bp": {
+    "task": "bp",
+    "cohort": "ind_test",
+    "num_proteins": 1800,
+    "num_GO_columns": 21312,
+    "test_positive_pairs": 63688,
+    "checkpoint_step": 9600,
+    "checkpoint_sha256": "4f80817323b3f7a9cad0de121a5b7532741b8617c678fc7533c5e95003c0d349",
+    "probability_sha256": "d3b2da196d99b3340f124aa73310ed20a62573eeed511bdd4a4414302189228f",
+    "prediction_source": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_experiments/v096/esm_penultimate_single12800_scratch/eval_step9600/full/nbs_ind_test_prob.f32.npy",
+    "input_dir": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_eval/bp_shared_full_task_top512_v071_v2",
+    "protein_ids_file_sha256": "31685a6aae703c71f942dba1adf609fca3ca89e2a2cdf8371a4947fbe1f47813",
+    "metadata_file": "/home/dataset-assist-0/datafile/latence-dataset/unidata_with_exp_train_pseudo.pkl",
+    "metadata_sha256": "10060a7f611000cbc0420d1535a3cc4ea969b044d0fa7f5aa0ff0c308952ae15",
+    "go_registry_sha256": "e3ee8f53486113f49f783e51ade7fdcd17335b17001692ac18e0990cbc3c97f3",
+    "task_vocabulary_sha256": "2a708e254a7f329e2e8e2a8e7008266183728aaa0aef5dca11f30eb5763ae9ae",
+    "core_frequency_sha256": "f1852eb37b9a86170386d49cf716814eb0ce46b1610a01f279c59031fec02a13",
+    "seen_task_mask_sha256": "4c50fdb3537032da2888399dd017359bdb3623e061b40042578d8365aacbae37",
+    "unified_dataset_manifest_sha256": "c0cfd68e3f5d9e64bbce512bd92a9ff4d17d12ccde39a774716729b9be0e08e4",
+    "label_field": "prop_annotations",
+    "metric_kernel_sha256": "d056ecb578f59ace9cf06c9aeb7e287d0b0657d77fd1961ab25c396d1dc0d314",
+    "paired_go_ap_sha256": "f73162a693e2c4399ffb466ee72abfd0180721a55ea09721996023665bbd04cb",
+    "ENGINE": {
+      "prediction_source": "/home/dataset-assist-0/datafile/wangziwen/ENGINE/output-old/infer_bp/predictions_bp.pkl",
+      "prediction_sha256": "64ab75beab5577db3a9eaa7016be145b64083189f10e56e4be07a10e34e12d9a"
+    },
+    "InterLabelGO": {
+      "prediction_source": "/home/dataset-assist-0/datafile/interlabelgo/bp_InterLabelGO.tsv",
+      "prediction_sha256": "da963f1e68f345c0af9426f4b2e1768a32db5d75f6b2fae0238813b9fecc1bee"
+    }
+  },
+  "mf": {
+    "task": "mf",
+    "cohort": "ind_test",
+    "num_proteins": 1275,
+    "num_GO_columns": 7038,
+    "test_positive_pairs": 12711,
+    "checkpoint_step": 8160,
+    "checkpoint_sha256": "8ffd662efc23bc283aec3d67947b3fceb1d23252b48f09344edff249bd567322",
+    "probability_sha256": "baf3dff2c9a166da5ecf1a2dc65d39c1753b3b44ad4d36fc1740a5eac44c00c7",
+    "prediction_source": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_experiments/v096/mf_esm_penultimate_single12800_scratch/eval_step8160/full/nbs_ind_test_prob.f32.npy",
+    "input_dir": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_eval/mf_shared_full_task_top512_v096",
+    "protein_ids_file_sha256": "04dbe8c961148a97cc72e39ea19cd57023c0175c36c97111d0e49a1e69582bce",
+    "metadata_file": "/home/dataset-assist-0/datafile/latence-dataset/unidata_with_exp_train_pseudo.pkl",
+    "metadata_sha256": "10060a7f611000cbc0420d1535a3cc4ea969b044d0fa7f5aa0ff0c308952ae15",
+    "go_registry_sha256": "22be166efecac03494a811c4908cde3da7351a17f86bc91b808b241da919fdbd",
+    "task_vocabulary_sha256": "9125f39d88368f2ea9d3035674bc8642281790050dafc3adee8e0964d6075cc0",
+    "core_frequency_sha256": "29b4cb795603361526eb58a412928d7131daddafcc79495956ef444fb69a9550",
+    "seen_task_mask_sha256": "e6c306f33313c701455cf57682803f7afb496263e31ee37de38adb7a55d75510",
+    "unified_dataset_manifest_sha256": "fccde0bb72a16a2c09ea390e78c9db58831f0560c8714983c5b91121bec46532",
+    "label_field": "prop_annotations",
+    "metric_kernel_sha256": "d056ecb578f59ace9cf06c9aeb7e287d0b0657d77fd1961ab25c396d1dc0d314",
+    "paired_go_ap_sha256": "5608bbcf930370f21ae8523df8ae8dd0b6063f1d8d6eb61864cbef8598340621",
+    "ENGINE": {
+      "prediction_source": "/home/dataset-assist-0/datafile/wangziwen/ENGINE/output-old/infer_mf/predictions_mf.pkl",
+      "prediction_sha256": "b915e4fdbe26d26b3c146cb7f2bad66a08e384b863343a2ce035c105ffb1982a"
+    },
+    "InterLabelGO": {
+      "prediction_source": "/home/dataset-assist-0/datafile/interlabelgo/mf_InterLabelGO.tsv",
+      "prediction_sha256": "8baaef29a40ff80ee8a49e22b7c33d7855de986e5e037062ed4b39acd623251c"
+    }
+  },
+  "cc": {
+    "task": "cc",
+    "cohort": "ind_test",
+    "num_proteins": 1479,
+    "num_GO_columns": 2903,
+    "test_positive_pairs": 19560,
+    "checkpoint_step": 4080,
+    "checkpoint_sha256": "2b921c8c8c2a59f07965a846d297f8e034bf46f9e478d8c448c68767ed4b7953",
+    "probability_sha256": "c1921ae99b8232529ae746adff0d434f06098c5b39d63768ec43b14510ec3fbf",
+    "prediction_source": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_experiments/v096/cc_esm_penultimate_single12800_scratch/eval_step4080/full/nbs_ind_test_prob.f32.npy",
+    "input_dir": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_eval/cc_shared_full_task_top512_v096",
+    "protein_ids_file_sha256": "6def0705525f98c283a6cc14bd49f07f7bf5017e9346e3eb3f0b48f4a6e7f5cf",
+    "metadata_file": "/home/dataset-assist-0/datafile/latence-dataset/unidata_with_exp_train_pseudo.pkl",
+    "metadata_sha256": "10060a7f611000cbc0420d1535a3cc4ea969b044d0fa7f5aa0ff0c308952ae15",
+    "go_registry_sha256": "183d1df6fe74716e83c46f2afb4b787b76dc795ea3a93bd8124fb6829b0e895f",
+    "task_vocabulary_sha256": "a6ab4929df63f85fbabf70b22d7969316993a1f4625b86e5f6758645aff9dcbe",
+    "core_frequency_sha256": "1f008bdc8f635ede0d1c46c6c19e0d634dde5e75b1dc8a19d6afeff96a475653",
+    "seen_task_mask_sha256": "b05308d9f20e5e34edd60f819f66c12b2fe133073015d17caafa0ca974aa8c8b",
+    "unified_dataset_manifest_sha256": "f5ff8bc4ef80e162d6223e67e55beadad68f7c480a0223cdaaf15ce0807b3990",
+    "label_field": "prop_annotations",
+    "metric_kernel_sha256": "d056ecb578f59ace9cf06c9aeb7e287d0b0657d77fd1961ab25c396d1dc0d314",
+    "paired_go_ap_sha256": "b5e518ab40f5a093fa4fe0c398640b85ce8d617cebe82004acd0c5b46437905b",
+    "ENGINE": {
+      "prediction_source": "/home/dataset-assist-0/datafile/wangziwen/ENGINE/output-old/infer_cc/predictions_cc.pkl",
+      "prediction_sha256": "6666de16a5ef6a10b84f4c854babf17fdb7bcfd0fd3883e5253819108d44d6c6"
+    },
+    "InterLabelGO": {
+      "prediction_source": "/home/dataset-assist-0/datafile/interlabelgo/cc_InterLabelGO.tsv",
+      "prediction_sha256": "eba0c4b5a86ce541e79a2c65000d7b38c0d1c1910dca0b3807a6c0007c1c7b78"
+    }
+  }
+}

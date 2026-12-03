@@ -1,0 +1,13 @@
+protocol	task	method	n_rare	precision_floor_pct	threshold	attained_macro_precision_pct	max_macro_recall_pct
+full_fixed	bp	LATENCE	219	5	0.003	5.2566010306997	60.300832661831855
+full_fixed	bp	LATENCE	219	10	0.008	10.29380246183722	54.18569254185692
+full_fixed	bp	LATENCE	219	20	0.028	20.06160759585418	43.820395738203956
+full_fixed	bp	InterLabelGO	219	5	NA	NA	NA
+full_fixed	bp	InterLabelGO	219	10	NA	NA	NA
+full_fixed	bp	InterLabelGO	219	20	NA	NA	NA
+full_fixed	bp	ENGINE	219	5	NA	NA	NA
+full_fixed	bp	ENGINE	219	10	NA	NA	NA
+full_fixed	bp	ENGINE	219	20	NA	NA	NA
+full_fixed	bp	MZSGO	219	5	0.002	5.682194216237271	37.178562845469834
+full_fixed	bp	MZSGO	219	10	0.008	10.015010757620706	24.45325642874309
+full_fixed	bp	MZSGO	219	20	NA	NA	NA

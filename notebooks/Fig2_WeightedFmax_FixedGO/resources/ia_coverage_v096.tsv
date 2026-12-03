@@ -1,0 +1,10 @@
+task	group	n_axis	n_test_positive_go	n_all_go_missing	n_test_positive_go_missing	n_test_pairs_missing	n_all_go_explicit_zero	n_test_positive_go_explicit_zero	n_test_pairs_explicit_zero	n_all_go_positive	n_test_positive_go_positive	n_test_pairs_positive
+mf	all	7038	1285	22	4	23	623	106	1669	6393	1175	11019
+mf	1-5	4027	194	15	0	0	359	12	17	3653	182	260
+mf	6-9	877	105	1	0	0	83	10	16	793	95	152
+bp	all	21312	5303	80	15	154	7144	1018	5403	14088	4270	58131
+bp	1-5	8428	356	43	0	0	3952	156	236	4433	200	287
+bp	6-9	2458	259	8	0	0	905	87	128	1545	172	234
+cc	all	2903	747	6	0	0	378	70	2092	2519	677	17468
+cc	1-5	1168	39	2	0	0	181	6	6	985	33	53
+cc	6-9	384	41	1	0	0	43	5	6	340	36	80

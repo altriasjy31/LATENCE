@@ -1,0 +1,7 @@
+protocol	task	method	macro_ap_pct	macro_fmax_pct	rare_macro_fmax_pct	t_all	t_rare	rare_macro_f1_at_t_all_pct	n_all	n_rare	macro_ap_source	macro_fmax_source	rare_macro_fmax_source	rare_macro_f1_at_t_all_source
+cosmos_fewshot_exclude_direct	bp	COSMOS	4.668769150495376	4.112234335809241	NA	0.0	NA	NA	1171	9	per_go_ap	metrics/all	scores_required	scores_required
+cosmos_fewshot_exclude_direct	bp	LATENCE	61.99409166225911	50.03055122178609	NA	0.59	NA	NA	1171	9	per_go_ap	metrics/all	scores_required	scores_required
+cosmos_fewshot_exclude_direct	mf	COSMOS	10.584469571000998	6.9255629822640135	NA	0.001	NA	NA	194	2	per_go_ap	metrics/all	scores_required	scores_required
+cosmos_fewshot_exclude_direct	mf	LATENCE	79.28327118688026	68.14770472845338	NA	0.541	NA	NA	194	2	per_go_ap	metrics/all	scores_required	scores_required
+cosmos_fewshot_exclude_direct	cc	COSMOS	10.017038477693749	7.616902424937996	NA	0.0	NA	NA	129	2	per_go_ap	metrics/all	scores_required	scores_required
+cosmos_fewshot_exclude_direct	cc	LATENCE	76.03312484594386	63.78196553710917	NA	0.774	NA	NA	129	2	per_go_ap	metrics/all	scores_required	scores_required
