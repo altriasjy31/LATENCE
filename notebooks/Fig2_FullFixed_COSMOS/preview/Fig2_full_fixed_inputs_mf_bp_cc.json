@@ -1,0 +1,28 @@
+{
+  "protocol": "full_fixed",
+  "inputs": {
+    "mf": {
+      "full_baseline_report": null,
+      "LATENCE_step": 8160,
+      "cosmos": "archived AP recovery"
+    },
+    "bp": {
+      "full_baseline_report": null,
+      "LATENCE_step": 9600,
+      "cosmos": "archived AP recovery"
+    },
+    "cc": {
+      "full_baseline_report": null,
+      "LATENCE_step": 4080,
+      "cosmos": "archived AP recovery"
+    }
+  },
+  "plots": [
+    "Fig2_full_fixed_perGO_AP_rare"
+  ],
+  "missing_cosmos_fmax": [
+    "mf",
+    "bp",
+    "cc"
+  ]
+}

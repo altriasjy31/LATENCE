@@ -1,0 +1,16 @@
+{
+  "protocol": "full_fixed",
+  "inputs": {
+    "bp": {
+      "full_baseline_report": null,
+      "LATENCE_step": 9600,
+      "cosmos": "archived AP recovery"
+    }
+  },
+  "plots": [
+    "Fig2_full_fixed_MacroF1_threshold"
+  ],
+  "missing_cosmos_fmax": [
+    "bp"
+  ]
+}

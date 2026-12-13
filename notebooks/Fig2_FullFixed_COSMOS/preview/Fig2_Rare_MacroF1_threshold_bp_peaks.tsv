@@ -1,0 +1,5 @@
+task	method	n_rare_go	rare_macro_ap_pct	rare_macro_fmax_pct	t_rare	rare_macro_precision_at_peak_pct	rare_macro_recall_at_peak_pct	source
+bp	LATENCE	219	43.733940847881094	31.71993911719939	0.576	32.49619482496195	32.587519025875196	/workspace/scratch/75ab622a6792/tmp/rare_fmax_preview.hqCFyT/notebooks/Fig2_FullFixed_COSMOS/rare_fmax_data/bp_fbeta_thresholds.tsv.gz
+bp	InterLabelGO	219	0.5410958904109591	0.45662100456621	0.012	0.45662100456621	0.45662100456621	/workspace/scratch/75ab622a6792/tmp/rare_fmax_preview.hqCFyT/notebooks/Fig2_FullFixed_COSMOS/rare_fmax_data/bp_fbeta_thresholds.tsv.gz
+bp	MZSGO	219	23.891325951129566	13.362572232435245	0.01	11.706863016174117	22.70287591123929	/workspace/scratch/75ab622a6792/tmp/rare_fmax_preview.hqCFyT/notebooks/Fig2_FullFixed_COSMOS/rare_fmax_data/bp_fbeta_thresholds.tsv.gz
+bp	ENGINE	219	0.4387803384397717	0.16904304235047513	0.0	0.08472856418061916	100.0	/workspace/scratch/75ab622a6792/tmp/rare_fmax_preview.hqCFyT/notebooks/Fig2_FullFixed_COSMOS/rare_fmax_data/bp_fbeta_thresholds.tsv.gz

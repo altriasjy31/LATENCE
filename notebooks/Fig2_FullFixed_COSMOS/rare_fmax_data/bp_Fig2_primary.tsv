@@ -1,0 +1,5 @@
+protocol	task	method	group	macro_ap_pct	macro_fmax_pct	threshold	macro_f1_at_all_threshold_pct	all_f1_threshold	macro_f1_at_0_5_pct	n_eligible_go	n_test_singletons	n_positive_pairs	n_go_test_positive	min_test_positive
+full_fixed	bp	LATENCE	rare	43.733940847881094	31.71993911719939	0.576	31.71993911719939	0.592	30.898021308980212	219	171	334	219	1
+full_fixed	bp	InterLabelGO	rare	0.5410958904109591	0.45662100456621	0.012	0.45662100456621	0.232	0.45662100456621	219	171	334	219	1
+full_fixed	bp	ENGINE	rare	0.4387803384397717	0.16904304235047513	0.0	0.16904304235047513	0.0	0.0	219	171	334	219	1
+full_fixed	bp	MZSGO	rare	23.891325951129566	13.362572232435245	0.01	3.592085235920852	0.043	0.0	219	171	334	219	1

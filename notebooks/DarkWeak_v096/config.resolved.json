@@ -1,0 +1,138 @@
+{
+  "project": "/home/dataset-local/data_local/shaojiangyi/latence-project",
+  "run_dir": "outputs/dark_weak_v096/followup_v1",
+  "scope": "followup_ids",
+  "unified": "/home/dataset-assist-0/datafile/latence-dataset/dark_weak_test/unified",
+  "eval_split_ids": "/home/dataset-assist-0/datafile/latence-dataset/dark_weak_test/eval_split_ids",
+  "eval_metadata": "/home/dataset-assist-0/datafile/latence-dataset/unidata_with_dark_weak_eval.pkl",
+  "eval_metadata_manifest": "/home/dataset-assist-0/datafile/latence-dataset/dark_weak_test/eval_metadata_manifest.json",
+  "go_obo": "/home/dataset-assist-0/datafile/latence-dataset/go.obo",
+  "historical_sequences": "/home/dataset-assist-0/datafile/latence-dataset/dark_weak_2022_04.pkl",
+  "methods": {
+    "LATENCE": {
+      "common": {
+        "kind": "latence",
+        "device": "cuda:0"
+      },
+      "mf": {
+        "step": 8160,
+        "config": "outputs/latence_nbs_experiments/v096/mf_esm_penultimate_single12800_scratch/resolved_config.json",
+        "data_root": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/v096_inputs/mf",
+        "stage1_checkpoint": "FILL_SERVER_PATH/mf_stage1.pt",
+        "msa_index": "FILL_SERVER_PATH/mf_historical_msa/index.pkl",
+        "checkpoint_reference": "outputs/latence_nbs_experiments/v096/mf_esm_penultimate_single12800_scratch/eval_step8160/full/nbs_full_task_prediction_manifest.json"
+      },
+      "bp": {
+        "step": 9600,
+        "config": "outputs/latence_nbs_experiments/v096/esm_penultimate_single12800_scratch/resolved_config.json",
+        "data_root": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp",
+        "stage1_checkpoint": "/home/dataset-assist-0/datafile/latence-dataset/outputs/weak_exp_train_detr/bp_weak_detr_v3_expert_prob_warmstart340_to400/weak_detr_decoder_epoch100.pt",
+        "msa_index": "/home/dataset-assist-0/datafile/latence-dataset/dark_weak_test/msa_v094_bp/index.pkl",
+        "checkpoint_reference": "outputs/latence_nbs_experiments/v096/esm_penultimate_single12800_scratch/eval_step9600/full/nbs_full_task_prediction_manifest.json",
+        "representation_manifest": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/features/representation_manifest.json",
+        "weak_graph_manifest": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/weak_graph_predictions_full_task_top512/weak_graph_predictions_manifest.json"
+      },
+      "cc": {
+        "step": 7200,
+        "config": "outputs/latence_nbs_experiments/v096/cc_esm_penultimate_single12800_scratch/resolved_config.json",
+        "data_root": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/v096_inputs/cc",
+        "stage1_checkpoint": "FILL_SERVER_PATH/cc_stage1.pt",
+        "msa_index": "FILL_SERVER_PATH/cc_historical_msa/index.pkl",
+        "checkpoint_reference": "outputs/latence_nbs_experiments/v096/cc_esm_penultimate_single12800_scratch/eval_step7200/full/nbs_full_task_prediction_manifest.json"
+      }
+    },
+    "InterLabelGO": {
+      "common": {
+        "kind": "interlabel_esm2resnet",
+        "device": "cuda:0",
+        "esm_source_dir": "FILL_SERVER_PATH/esm_models",
+        "esm_checkpoint": "FILL_SERVER_PATH/esm2_t36_3B_UR50D.pt",
+        "features_dirs": [],
+        "fold_reduction": "probability_mean"
+      },
+      "mf": {
+        "checkpoints": [
+          "FILL_SERVER_PATH/InterLabelGO/mf/fold1.pt"
+        ]
+      },
+      "bp": {
+        "checkpoints": [
+          "FILL_SERVER_PATH/InterLabelGO/bp/fold1.pt"
+        ]
+      },
+      "cc": {
+        "checkpoints": [
+          "FILL_SERVER_PATH/InterLabelGO/cc/fold1.pt"
+        ]
+      }
+    },
+    "MZSGO": {
+      "common": {
+        "kind": "mzsgo",
+        "device": "cuda:0",
+        "repo": "FILL_SERVER_PATH/MZSGO",
+        "domain_tsv": "FILL_SERVER_PATH/dark_weak_2022_ipr.tsv",
+        "domain_embeddings": "FILL_SERVER_PATH/domain_embeddings_qwen_4b.pkl",
+        "text_encoding": "source-test",
+        "nlp_model": "Qwen/Qwen3-Embedding-4B"
+      },
+      "mf": {
+        "checkpoint": "FILL_SERVER_PATH/MZSGO/ckpt/cafa5/MZSGO/mf_FILL.pt"
+      },
+      "bp": {
+        "checkpoint": "FILL_SERVER_PATH/MZSGO/ckpt/cafa5/MZSGO/bp_FILL.pt"
+      },
+      "cc": {
+        "checkpoint": "FILL_SERVER_PATH/MZSGO/ckpt/cafa5/MZSGO/cc_FILL.pt"
+      }
+    },
+    "ENGINE": {
+      "common": {
+        "kind": "engine",
+        "device": "cuda:0",
+        "repo": "/home/dataset-assist-0/datafile/wangziwen/ENGINE",
+        "dataset": "FILL_ORIGINAL_ENGINE_DATASET.py:PFresGODatasets"
+      },
+      "mf": {
+        "checkpoint": "FILL_SERVER_PATH/ENGINE/best_model_mf.pt",
+        "go_ids": "FILL_SERVER_PATH/ENGINE/mf_go_ids.txt",
+        "feature_dir": "FILL_SERVER_PATH/ENGINE_dark_weak/mf/pdb",
+        "feature_fasta": "FILL_SERVER_PATH/ENGINE_dark_weak/mf/source_query.fasta"
+      },
+      "bp": {
+        "checkpoint": "FILL_SERVER_PATH/ENGINE/best_model_bp.pt",
+        "go_ids": "FILL_SERVER_PATH/ENGINE/bp_go_ids.txt",
+        "feature_dir": "FILL_SERVER_PATH/ENGINE_dark_weak/bp/pdb",
+        "feature_fasta": "FILL_SERVER_PATH/ENGINE_dark_weak/bp/source_query.fasta"
+      },
+      "cc": {
+        "checkpoint": "FILL_SERVER_PATH/ENGINE/best_model_cc.pt",
+        "go_ids": "FILL_SERVER_PATH/ENGINE/cc_go_ids.txt",
+        "feature_dir": "FILL_SERVER_PATH/ENGINE_dark_weak/cc/pdb",
+        "feature_fasta": "FILL_SERVER_PATH/ENGINE_dark_weak/cc/source_query.fasta"
+      }
+    },
+    "COSMOS": {
+      "common": {
+        "kind": "cosmos",
+        "device": "cpu",
+        "repo": "FILL_SERVER_PATH/COSMOS",
+        "accessions": "FILL_SERVER_PATH/dark_weak_2022_accessions.tsv",
+        "asset_contract": "published_fewshot",
+        "time_status": "unverified"
+      },
+      "mf": {
+        "graph_dir": "FILL_SERVER_PATH/COSMOS/data/mf_fewshot",
+        "checkpoint": "FILL_SERVER_PATH/COSMOS/checkpoints/mf_fewshot/best_graph_classifier.pth"
+      },
+      "bp": {
+        "graph_dir": "FILL_SERVER_PATH/COSMOS/data/bp_fewshot",
+        "checkpoint": "FILL_SERVER_PATH/COSMOS/checkpoints/bp_fewshot/best_graph_classifier.pth"
+      },
+      "cc": {
+        "graph_dir": "FILL_SERVER_PATH/COSMOS/data/cc_fewshot",
+        "checkpoint": "FILL_SERVER_PATH/COSMOS/checkpoints/cc_fewshot/best_graph_classifier.pth"
+      }
+    }
+  }
+}

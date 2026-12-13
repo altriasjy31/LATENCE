@@ -1,0 +1,208 @@
+/home/dataset-assist-0/datafile/wengcchuang/conda_root/conda/envs/mzsgo-v096/bin/python3.11 /home/dataset-local/data_local/shaojiangyi/latence-project/scripts/nbs/prepare_nbs_ind_test_inputs.py --project-root /home/dataset-local/data_local/shaojiangyi/latence-project --task bp --mode dark_weak_inference --metadata-file /home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/query_metadata.pkl --stage1-checkpoint /home/dataset-assist-0/datafile/latence-dataset/outputs/weak_exp_train_detr/bp_weak_detr_v3_expert_prob_warmstart340_to400/weak_detr_decoder_epoch100.pt --msa-index /home/dataset-assist-0/datafile/latence-dataset/dark_weak_test/msa_v094_bp/index.pkl --data-root /home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp --output-dir /home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs --device cuda:0 --representation-manifest /home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/features/representation_manifest.json --weak-graph-manifest /home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/weak_graph_predictions_full_task_top512/weak_graph_predictions_manifest.json
+[MSA index] exact ID coverage=176/176, binary_records=176, path=/home/dataset-assist-0/datafile/latence-dataset/dark_weak_test/msa_v094_bp/index.pkl
+[CUDA preflight] device=cuda:0 free=78.84GB/79.25GB required=8.00GB
+No pretrained configuration specified for ecaresnetblur101d model. Using a default. Please add a config to the model pretrained_cfg registry or pass explicitly.
+Loaded MSABinaryDataset: samples=176, binary_records=176, shards=68, msa_buffer_size=64, max_len=2048, read_mode=full, sample_strategy=random, return_labels=True, cache=4.00 GB per worker
+[Stage-1 MSA binary] rows=4/176
+[Stage-1 MSA binary] rows=8/176
+[Stage-1 MSA binary] rows=14/176
+[Stage-1 MSA binary] rows=21/176
+[Stage-1 MSA binary] rows=24/176
+[Stage-1 MSA binary] rows=29/176
+[Stage-1 MSA binary] rows=34/176
+[Stage-1 MSA binary] rows=38/176
+[Stage-1 MSA binary] rows=42/176
+[Stage-1 MSA binary] rows=46/176
+[Stage-1 MSA binary] rows=48/176
+[Stage-1 MSA binary] rows=51/176
+[Stage-1 MSA binary] rows=53/176
+[Stage-1 MSA binary] rows=54/176
+[Stage-1 MSA binary] rows=56/176
+[Stage-1 MSA binary] rows=59/176
+[Stage-1 MSA binary] rows=64/176
+[Stage-1 MSA binary] rows=66/176
+[Stage-1 MSA binary] rows=68/176
+[Stage-1 MSA binary] rows=69/176
+[Stage-1 MSA binary] rows=73/176
+[Stage-1 MSA binary] rows=74/176
+[Stage-1 MSA binary] rows=75/176
+[Stage-1 MSA binary] rows=76/176
+[Stage-1 MSA binary] rows=80/176
+[Stage-1 MSA binary] rows=84/176
+[Stage-1 MSA binary] rows=85/176
+[Stage-1 MSA binary] rows=86/176
+[Stage-1 MSA binary] rows=88/176
+[Stage-1 MSA binary] rows=89/176
+[Stage-1 MSA binary] rows=90/176
+[Stage-1 MSA binary] rows=93/176
+[Stage-1 MSA binary] rows=96/176
+[Stage-1 MSA binary] rows=98/176
+[Stage-1 MSA binary] rows=101/176
+[Stage-1 MSA binary] rows=104/176
+[Stage-1 MSA binary] rows=106/176
+[Stage-1 MSA binary] rows=108/176
+[Stage-1 MSA binary] rows=110/176
+[Stage-1 MSA binary] rows=114/176
+[Stage-1 MSA binary] rows=115/176
+[Stage-1 MSA binary] rows=118/176
+[Stage-1 MSA binary] rows=119/176
+[Stage-1 MSA binary] rows=121/176
+[Stage-1 MSA binary] rows=122/176
+[Stage-1 MSA binary] rows=124/176
+[Stage-1 MSA binary] rows=125/176
+[Stage-1 MSA binary] rows=129/176
+[Stage-1 MSA binary] rows=132/176
+[Stage-1 MSA binary] rows=133/176
+[Stage-1 MSA binary] rows=136/176
+[Stage-1 MSA binary] rows=138/176
+[Stage-1 MSA binary] rows=141/176
+[Stage-1 MSA binary] rows=143/176
+[Stage-1 MSA binary] rows=147/176
+[Stage-1 MSA binary] rows=150/176
+[Stage-1 MSA binary] rows=156/176
+[Stage-1 MSA binary] rows=158/176
+[Stage-1 MSA binary] rows=162/176
+[Stage-1 MSA binary] rows=164/176
+[Stage-1 MSA binary] rows=165/176
+[Stage-1 MSA binary] rows=167/176
+[Stage-1 MSA binary] rows=168/176
+[Stage-1 MSA binary] rows=170/176
+[Stage-1 MSA binary] rows=172/176
+[Stage-1 MSA binary] rows=174/176
+[Stage-1 MSA binary] rows=175/176
+[Stage-1 MSA binary] rows=176/176
+{
+  "schema_version": 2,
+  "builder": "prepare_nbs_ind_test_inputs_v0.6.0-full-task-candidates",
+  "task": "bp",
+  "mode": "dark_weak_inference",
+  "cache_signature": {
+    "task": "bp",
+    "num_classes": 21312,
+    "ordered_input_sha256": "545607d331db7309095da2795cbf51046c2e8e7dbd5145b2804dba229a106384",
+    "stage1_checkpoint_sha256": "ee7b5dd132aabd59eb23f49acd9a4dfe7f7dd0f20c53c20926c7b00c97d7d7be",
+    "representation_manifest_sha256": "74c06ef28256705a97d9352b983c9ab191aa8d307ae1dd2a35ff56bc361ed1f8",
+    "weak_graph_manifest_sha256": "b71e83cce07d4a2ffe31d5ae69f1a60a623edcc7871faa99a2801f618b45dd16",
+    "go_registry_sha256": "e3ee8f53486113f49f783e51ade7fdcd17335b17001692ac18e0990cbc3c97f3",
+    "rare_indices_sha256": "f9f99ca3585b5974870fd9557e781faf49da51a05260daa5154cc1ef62ca2030",
+    "msa_index_sha256": "3ca36958050261cf96cfc931233881b47a514698181f66163c6bc036889af205",
+    "stage1_model_config_sha256": null,
+    "num_proteins": 176,
+    "candidate_topk": 512,
+    "candidate_selector_scope": "full_task",
+    "selector_affinity_chunk_size": 256,
+    "pp_topk": 8,
+    "sequence_encoding": "metadata_msa_binary"
+  },
+  "input": {
+    "fasta": null,
+    "fasta_sha256": null,
+    "metadata_file": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/query_metadata.pkl",
+    "metadata_sha256": "705d75a00c2f458b5f90ab2708b19136e267b6d4b37049168036325f22c920a9",
+    "ordered_input_sha256": "545607d331db7309095da2795cbf51046c2e8e7dbd5145b2804dba229a106384",
+    "protein_ids_sha256": "82efe73435eb261e16cc683e96b69181d64e276ab345b9ffb4e744cd95ccecb8",
+    "num_proteins_before_limit": 176,
+    "limit_proteins": null
+  },
+  "num_proteins": 176,
+  "protein_ids": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/protein_ids.txt",
+  "protein_ids_sha256": "82efe73435eb261e16cc683e96b69181d64e276ab345b9ffb4e744cd95ccecb8",
+  "protein_ids_file_sha256": "82efe73435eb261e16cc683e96b69181d64e276ab345b9ffb4e744cd95ccecb8",
+  "sequence_encoding": {
+    "mode": "metadata_msa_binary",
+    "labels_consumed": false,
+    "feature_dim": 2048,
+    "top_k": 64,
+    "max_len": 2048,
+    "input_mode": "metadata_msa_binary",
+    "alphabet": null,
+    "truncated_proteins": 0,
+    "unknown_residues": 0,
+    "checkpoint_type": "weak_detr_decoder_v3",
+    "selector_affinity_chunk_size": 256
+  },
+  "representation": {
+    "path": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/ind_test_repr.f16.npy",
+    "shape": [
+      176,
+      2048
+    ],
+    "dtype": "float16",
+    "feature_dim": 2048,
+    "sha256": "d8fec5701fbb0ba0bab840d2ba116ca6aacc2b78720a0d063df86215059458b9"
+  },
+  "base_probability": {
+    "path": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/backbone_ind_test_prob.f16.npy",
+    "shape": [
+      176,
+      21312
+    ],
+    "dtype": "float16",
+    "sha256": "f02879c806919d8e8bd2b44338cb01b1f4863d9b04eb72f7be9ffb3b0941bea0"
+  },
+  "candidate_evidence": {
+    "go_index": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/candidate_go_index.i32.npy",
+    "go_index_sha256": "b45639cb9e8b983e06c8b41db020b9c2bcafd1469e817c2fbc6d777f682c57eb",
+    "edge_attr": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/candidate_edge_attr.f32.npy",
+    "edge_attr_sha256": "b57fdbd39db628651dc341993e454cded5ac79bc09047f1cb5b563ef6a8d5f8d",
+    "edge_attr_columns": [
+      "backbone_probability",
+      "selector_score",
+      "reciprocal_rank"
+    ],
+    "fixed_k": 512,
+    "selector_scope": "full_task",
+    "expert_probability_used": false,
+    "label_hint_used": false
+  },
+  "external_pp": {
+    "backend": "faiss-cpu",
+    "core_rows": 60500,
+    "neighbors_per_test": 8,
+    "score_min": 0.9069673418998718,
+    "score_mean": 0.9594943523406982,
+    "score_max": 0.9936275482177734,
+    "retrieval_direction": "test_to_core",
+    "message_direction": "core_to_test",
+    "trained_relation_operator": "similar_to",
+    "test_to_test_edges": false,
+    "core_representation": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/features/core_repr.f16.npy",
+    "neighbor_index": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/test_core_neighbors.i32.npy",
+    "neighbor_index_sha256": "2f7226cd3e075a84d99369ea09258280d196aa347dd6f259dda7cd3b83ad4420",
+    "edge_attr": "/home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs/test_core_edge_attr.f32.npy",
+    "edge_attr_sha256": "5165e7944c6cbcbc495fa7702aee91f65b08735091f2830e6a818e540c37290c",
+    "edge_attr_columns": [
+      "confidence",
+      "cosine_score",
+      "reciprocal_rank"
+    ]
+  },
+  "registries": {
+    "go_registry": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/gg_relations/go_registry.tsv",
+    "go_registry_sha256": "e3ee8f53486113f49f783e51ade7fdcd17335b17001692ac18e0990cbc3c97f3",
+    "representation_manifest": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/features/representation_manifest.json",
+    "weak_graph_manifest": "/home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs/bp_weak_detr_v3_expert_prob_warmstart340_to400/epoch100/bp/weak_graph_predictions_full_task_top512/weak_graph_predictions_manifest.json"
+  },
+  "leakage_contract": {
+    "ind_test_labels_in_representation": false,
+    "ind_test_labels_in_candidate_selection": false,
+    "ind_test_labels_in_pp_retrieval": false,
+    "expert_probability_in_forward_inputs": false,
+    "test_to_test_edges": false
+  },
+  "elapsed_seconds": 30.337
+}
+/home/dataset-assist-0/datafile/wengcchuang/conda_root/conda/envs/mzsgo-v096/bin/python3.11 /home/dataset-local/data_local/shaojiangyi/latence-project/scripts/nbs/train_nbs_full_task_v096.py --stage export --config /home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_experiments/v096/esm_penultimate_single12800_scratch/resolved_config.json --checkpoint /home/dataset-assist-0/datafile/latence-dataset/outputs/latence_nbs_experiments/v096/esm_penultimate_single12800_scratch/nbs_epoch200.pt --input-dir /home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE/nbs_inputs --work-dir /home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/native/bp/LATENCE --device cuda:0
+[full-task prepare] 176 inductive queries against the training-only core pool
+[v096 predict] 16/176
+[v096 predict] 32/176
+[v096 predict] 48/176
+[v096 predict] 64/176
+[v096 predict] 80/176
+[v096 predict] 96/176
+[v096 predict] 112/176
+[v096 predict] 128/176
+[v096 predict] 144/176
+[v096 predict] 160/176
+[v096 predict] 176/176
+bp/LATENCE: 176 rows x 21,312 GO -> /home/dataset-assist-0/datafile/latence-dataset/outputs/dark_weak_v096/followup_v1/predictions/bp/LATENCE

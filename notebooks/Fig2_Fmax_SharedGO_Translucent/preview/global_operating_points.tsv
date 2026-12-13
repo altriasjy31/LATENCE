@@ -1,0 +1,6 @@
+task	method	macro_fmax_pct	threshold	n_go	f1_source
+bp	LATENCE	38.289448085245894	0.592	5303	/workspace/scratch/75ab622a6792/fig2_fmax_shape_translucent_release/notebooks/Fig2_Fmax_SharedGO_Translucent/data/bp_preview/per_go.tsv.gz
+bp	InterLabelGO	36.95779195901116	0.232	5303	/workspace/scratch/75ab622a6792/fig2_fmax_shape_translucent_release/notebooks/Fig2_Fmax_SharedGO_Translucent/data/bp_preview/per_go.tsv.gz
+bp	MZSGO	14.241289176071872	0.043	5303	/workspace/scratch/75ab622a6792/fig2_fmax_shape_translucent_release/notebooks/Fig2_Fmax_SharedGO_Translucent/data/bp_preview/per_go.tsv.gz
+bp	ENGINE	1.2083843940529568	0.0	5303	/workspace/scratch/75ab622a6792/fig2_fmax_shape_translucent_release/notebooks/Fig2_Fmax_SharedGO_Translucent/data/bp_preview/per_go.tsv.gz
+bp	COSMOS	0.7295225555669546	0	5303	coverage_t0:/workspace/scratch/75ab622a6792/fig2_fmax_shape_translucent_release/notebooks/Fig2_Fmax_SharedGO_Translucent/data/COSMOS_full_per_go_AP.tsv.gz
